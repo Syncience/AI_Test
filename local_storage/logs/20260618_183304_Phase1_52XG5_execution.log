@@ -1,0 +1,53 @@
+=== PCIe Hardware Test Execution Log ===
+Timestamp: 20260618_183304
+Phase: Phase1 | Target: 52XG5
+========================================
+
+[2026-06-18 18:33:04][SYS][Main] INFO: Session 20260618_183304: Connecting to Remote Station...
+[2026-06-18 18:33:04][TC-001][Init] INFO: Starting Dynamic Device Discovery for Phase1
+[2026-06-18 18:33:04][TC-001][Eval] PASS: PASS: Found switchtec0 matching target (52XG5)
+[2026-06-18 18:33:04][TC-003][Init] INFO: Checking Advanced Error Reporting (AER) registers for Phase1
+[2026-06-18 18:33:04][TC-003][Eval] WARNING: FAIL: PCIe Events/Errors detected! See breakdown below:
+[2026-06-18 18:33:04][TC-003][AER-Dump] WARNING: PORT/PARTITION       | EVENT TYPE                | COUNT
+[2026-06-18 18:33:04][TC-003][AER-Dump] WARNING: ------------------------------------------------------------
+[2026-06-18 18:33:04][TC-003][AER-Dump] WARNING: Port 0               | AER_IN_P2P                | 255
+[2026-06-18 18:33:04][TC-003][AER-Dump] WARNING: Port 0               | POWER_MGMT                | 2
+[2026-06-18 18:33:04][TC-003][AER-Dump] WARNING: Port 0               | TLP_THROTTLING            | 255
+[2026-06-18 18:33:04][TC-003][AER-Dump] WARNING: Port 1               | AER_IN_P2P                | 255
+[2026-06-18 18:33:04][TC-003][AER-Dump] WARNING: Port 1               | HOTPLUG                   | 2
+[2026-06-18 18:33:04][TC-003][AER-Dump] WARNING: Port 1               | POWER_MGMT                | 1
+[2026-06-18 18:33:04][TC-003][AER-Dump] WARNING: Port 2               | AER_IN_P2P                | 255
+[2026-06-18 18:33:04][TC-003][AER-Dump] WARNING: Port 2               | HOTPLUG                   | 1
+[2026-06-18 18:33:04][TC-003][AER-Dump] WARNING: Port 2               | POWER_MGMT                | 1
+[2026-06-18 18:33:04][TC-003][AER-Dump] WARNING: Port 3               | AER_IN_P2P                | 255
+[2026-06-18 18:33:04][TC-003][AER-Dump] WARNING: Port 3               | HOTPLUG                   | 1
+[2026-06-18 18:33:04][TC-003][AER-Dump] WARNING: Port 3               | POWER_MGMT                | 1
+[2026-06-18 18:33:04][TC-003][AER-Dump] WARNING: Port 4               | AER_IN_P2P                | 255
+[2026-06-18 18:33:04][TC-003][AER-Dump] WARNING: Port 4               | HOTPLUG                   | 1
+[2026-06-18 18:33:04][TC-003][AER-Dump] WARNING: Port 4               | POWER_MGMT                | 1
+[2026-06-18 18:33:04][TC-003][AER-Dump] WARNING: Port 5               | AER_IN_P2P                | 255
+[2026-06-18 18:33:04][TC-003][AER-Dump] WARNING: Port 5               | HOTPLUG                   | 1
+[2026-06-18 18:33:04][TC-003][AER-Dump] WARNING: Port 5               | POWER_MGMT                | 1
+[2026-06-18 18:33:04][TC-003][AER-Dump] WARNING: Port 6               | AER_IN_P2P                | 255
+[2026-06-18 18:33:04][TC-003][AER-Dump] WARNING: Port 6               | POWER_MGMT                | 1
+[2026-06-18 18:33:04][PRE-TEST][LoadGen] INFO: Starting continuous background CUDA nvbandwidth load...
+[2026-06-18 18:33:04][PRE-TEST][LoadGen] INFO: Continuous CUDA load running on PID 3040.
+[2026-06-18 18:33:10][TC-002][Init] INFO: Checking Link Status & Speed (Phase1)
+[2026-06-18 18:33:10][TC-002][Eval] PASS: PASS: Device in L0 state, x16 width, operating at 8 GT/s.
+[2026-06-18 18:33:10][TC-004][Init] INFO: Setting PRBS7 Data Injection on Port 8
+[2026-06-18 18:33:11][TC-004][Eval] ERROR: FAIL: PRBS failed to lock. Output: Pattern monitor set for port 8 with pattern type PRBS7 | Error: pattern_gen_set: Unknown MRPC error (MRPC: 0x21, error: 0x70b05)
+[2026-06-18 18:33:11][TC-006][Init] INFO: Capturing Eye Pattern on Port 8
+[2026-06-18 18:33:22][TC-006][Eval] PASS: PASS: Eye capture complete. Raw matrix saved locally to 20260618_183304_Phase1_port8_raw_matrix.txt
+[2026-06-18 18:33:22][POST-TEST][LoadGen] INFO: Terminating continuous CUDA load (PID 3040)...
+[2026-06-18 18:33:23][POST-TEST][LoadGen] INFO: CUDA load successfully terminated.
+[2026-06-18 18:33:23][TC-007][Analysis] INFO: Parsing matrix with BER Threshold: 0
+[2026-06-18 18:33:23][TC-007][Debug] INFO: Opening file for parsing: local_storage\pending_approval\20260618_183304_Phase1_port8_raw_matrix.txt
+[2026-06-18 18:33:23][TC-007][Debug] INFO: Total valid rows successfully extracted: 64
+[2026-06-18 18:33:23][TC-007][Debug] INFO: Reconstructed Matrix Shape: 30w x 64h
+[2026-06-18 18:33:23][TC-007][Debug] INFO: Calculated Center (X, Y): (15, 32)
+[2026-06-18 18:33:23][TC-007][Debug] INFO: Calculated Mask Size: 6w x 16h
+[2026-06-18 18:33:23][TC-007][Debug] INFO: Total Error Sum inside Center Region: 0
+[2026-06-18 18:33:23][TC-007][Eval] PASS: PASS: Inner mask errors (0) within threshold (0).
+[2026-06-18 18:33:23][TC-007][Visualizer] INFO: Heatmap generated: 20260618_183304_Phase1_port8_heatmap.png
+[2026-06-18 18:33:23][POST-TEST][LoadGen] INFO: Terminating continuous CUDA load (PID 3040)...
+[2026-06-18 18:33:23][POST-TEST][LoadGen] INFO: CUDA load successfully terminated.

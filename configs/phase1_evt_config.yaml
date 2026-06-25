@@ -1,0 +1,31 @@
+# Configuration for EVT Phase (Evaluation Board PM50052-SC)
+phase_name: "Phase1"
+environment: "Celestica_Viavi_Lab"
+
+ssh_target:
+  host: "192.168.137.221" # Target Ubuntu PC
+  username: "tdcadmin"
+  password: "Abc123admin"
+
+device_under_test:
+  switchtec_node: "switchtec0"
+  expected_model: "52XG5"          # Identifies PM50052-SC
+  target_speed: "8 GT/s"          # Gen3 Link Speed
+  target_width: "x16"
+  target_port: 8                  # Port connected to RTX 3060
+
+# Custom arguments for the background CUDA traffic generator
+load_generator:
+  args: "-t host_to_device_bcopy -s 1024"
+
+prbs_pattern: "PRBS7"
+
+# Define which tests to run automatically for this phase
+tests_to_run:
+  - "TC-001" # Device Discovery
+  - "TC-002" # Link Stability & Speed (Requires Load)
+  - "TC-003" # AER Baseline Check
+  - "TC-004" # PRBS Injection (Requires Load)
+  - "TC-005" # BER Hardware Measurement (Requires Load & PRBS)
+  - "TC-006" # Eye Pattern Capture (Requires Load)
+  - "TC-008" # GAS Register Check

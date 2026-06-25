@@ -1,0 +1,16 @@
+# Auto-generated file: phase2_prd_config.yaml
+# Configuration for Production Phase (PM50100B1-FEI)
+phase_name: "Phase2"
+environment: "Celestica_Viavi_Lab"
+
+ssh_target:
+  host: "192.168.1.100" # Target Ubuntu PC
+  username: "tdcadmin"
+  password: "Abc123admin"
+
+device_under_test:
+  switchtec_node: "switchtec0"
+  expected_model: "50100"         # Identifies PM50100 Prod Device
+  target_speed: "32 GT/s"         # Gen5 Link Speed constraint
+  target_width: "x16"
+  target_port: 8                  # Target downstream/upstream port

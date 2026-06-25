@@ -1,0 +1,17 @@
+1. main_api.py
+   - On each TC should be using config to bulk run or individual running. <- This process can support the platform source code on SASS workbook.
+   - The main api no calling pending gdrive when the finish testing.
+   - The pending aprrove, How about this process? I want to create like confirmation yes/no on the terminal first. Furthur plan will apply this to connect with alert pop up on SASS.
+   - Fast API not found on code. If you lack information for connect UI with SASS app please create only draft with comment. I will review again.
+   - When start testing, It's seem 
+2. eye_visualizer.py
+   - The threshold judge result should can configuration for adjust test case.
+   - Reference calcualation like link and summarize the FOM calculation on comment
+3. gdrive_api.py
+   - When call this command, It's should checking the new data coming and prepae to push to gdrive.
+   - After user approve to push the new data to Google drive, It's should delete the old data.
+   - The feature just sending only one file, Is it should check number of file before approval and upload bulk instead?
+4. logger.py & TC06
+   - Where is the log saving to host computer process? If the user not select TC06, The log file will not save righgt? please implent when test finish follow the configuration and save the log after that.
+
+That's all about the code must fixing after review, So i want to create the report of this test cases. (Please call NotbookLM for generate report)
